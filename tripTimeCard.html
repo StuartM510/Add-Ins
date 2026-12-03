@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Trip Time Card</title>
+  <link rel="stylesheet" href="tripTimeCard.css">
+</head>
+<body>
+<div id="tripTimeCard" class="ttc">
+  <header class="ttc-header">
+    <h1>Trip Time Card</h1>
+    <p class="ttc-lede">One line per vehicle, built from trip history, with trips that run across a day boundary or the edges of your window flagged.
+      Times are in <strong id="ttc-tz">your time zone</strong>; vehicles follow the group filter at the top of MyGeotab.</p>
+  </header>
+
+  <section class="ttc-controls" aria-label="Report options">
+    <div class="ttc-field">
+      <label for="ttc-from">From</label>
+      <input type="datetime-local" id="ttc-from">
+    </div>
+    <div class="ttc-field">
+      <label for="ttc-to">To</label>
+      <input type="datetime-local" id="ttc-to">
+    </div>
+    <div class="ttc-field ttc-field--presets">
+      <span class="ttc-label">Quick ranges</span>
+      <div class="ttc-presets">
+        <button type="button" data-preset="today">Today</button>
+        <button type="button" data-preset="yesterday">Yesterday</button>
+        <button type="button" data-preset="last7">Last 7 days</button>
+        <button type="button" data-preset="last30">Last 30 days</button>
+      </div>
+    </div>
+
+    <div class="ttc-field">
+      <label for="ttc-daystart">Day starts at</label>
+      <input type="time" id="ttc-daystart" value="00:00">
+      <span class="ttc-hint">Use e.g. 04:00 so a night shift stays on one line</span>
+    </div>
+    <div class="ttc-field">
+      <label for="ttc-grouping">One line per</label>
+      <select id="ttc-grouping">
+        <option value="day">Vehicle per day</option>
+        <option value="range">Vehicle for the whole range</option>
+      </select>
+    </div>
+    <div class="ttc-field">
+      <label for="ttc-attribution">Trips crossing a day boundary</label>
+      <select id="ttc-attribution">
+        <option value="start">Count on the day they started</option>
+        <option value="split">Split at the boundary (pro-rata)</option>
+        <option value="end">Count on the day they ended</option>
+      </select>
+    </div>
+    <div class="ttc-field ttc-field--wide">
+      <label for="ttc-vehicles">Vehicles (optional)</label>
+      <input type="text" id="ttc-vehicles" placeholder="Name contains… separate several with commas">
+    </div>
+
+    <div class="ttc-actions">
+      <button type="button" id="ttc-run" class="ttc-primary">Run report</button>
+      <button type="button" id="ttc-export" disabled>Export CSV</button>
+      <label class="ttc-check"><input type="checkbox" id="ttc-flagged"> Show flagged rows only</label>
+      <span id="ttc-statusline" class="ttc-status" role="status" aria-live="polite"></span>
+    </div>
+  </section>
+
+  <section id="ttc-summary" class="ttc-summary" aria-label="Summary"></section>
+  <section id="ttc-results" class="ttc-results">
+    <div class="ttc-empty">Pick a range and run the report.</div>
+  </section>
+</div>
+<script src="tripTimeCard.js"></script>
+</body>
+</html>
